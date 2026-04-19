@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 强化 UTF-8 编码声明，防止部分浏览器或本地环境解析乱码 -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>归来居 - 金燕书法作品</title>
+    <!-- 引入书法行书字体，完美模拟王羲之《兰亭序》的飘逸书风 -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&family=Noto+Serif+SC:wght@300;400&display=swap');
+
+        /* 宋式美学与色彩设定 */
+        :root {
+            /* 顶级宣纸底色（如玉般温润的暖牙白） */
+            --paper-base: #f7f3e8; 
+            --paper-mount: #e9e2d5; /* 绫裱色（仿古宋锦） */
+            --ink-black: #1f1f1f; /* 浓墨 */
+            --ink-light: #5c5c5c; /* 淡墨 */
+            --cinnabar: #a63322; /* 纯正朱砂红 */
+            --border-dark: #4a3e31; /* 裱画隔水（深棕色） */
+            --border-light: #d6cdbc;
+        }
+
+        body {
+            /* 完美模拟“红星宣纸”：细微纤维噪点 + 四周微微暗化的纸张光影 */
+            background-color: var(--paper-base);
+            background-image: 
+                radial-gradient(circle at center, transparent 50%, rgba(0,0,0,0.03) 100%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+            color: var(--ink-black);
+            font-family: 'Noto Serif SC', 'STSong', 'SimSun', serif; /* 正文使用极简宋体 */
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ----- 头部：水墨意象与《兰亭序》书风 ----- */
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 60px 20px 40px;
+            box-sizing: border-box;
+        }
+
+        .visual-poetry-canvas {
+            width: 100%;
+            max-width: 750px;
+            height: auto;
+            aspect-ratio: 16 / 7; 
+        }
+
+        /* ----- 画廊展区：宋式中轴绝对对称布局 ----- */
+        .gallery {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 20px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* 核心：所有元素绝对居中对称 */
+            gap: 120px; /* 作品之间的充足留白 */
+        }
+
+        .artwork {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 宋代“宣和裱”装裱工艺模拟：适应任意图片尺寸，视觉极其工整 */
+        .art-mount-outer {
+            background-color: var(--paper-mount);
+            /* 天地头（上下留白极大），左右适中，构成庄严的对称比例 */
+            padding: 60px 40px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+            position: relative;
+            max-width: 80%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .art-mount-inner {
+            /* 隔水（包裹画心的深色细边） */
+            border: 3px solid var(--border-dark);
+            padding: 6px;
+            background-color: #fff;
+            /* 保证不管原图尺寸如何，都不会过度拉伸，保持优雅 */
+            display: flex;
+            justify-content: center;
+        }
+
+        .art-mount-inner img {
+            max-width: 100%;
+            max-height: 70vh; /* 限制垂直长卷的高度，以便在屏幕内完整欣赏 */
+            object-fit: contain;
+            display: block;
+        }
+
+        /* 绝对居中对称的题跋设计 */
+        .art-info {
+            text-align: center;
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .art-title {
+            font-size: 1.6rem;
+            letter-spacing: 12px;
+            margin: 0 0 15px 12px; /* 补偿字间距 */
+            color: var(--ink-black);
+            font-weight: normal;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .art-desc {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--ink-light);
+            margin: 0;
+            letter-spacing: 4px;
+        }
+
+        /* 底部印鉴 */
+        footer {
+            text-align: center;
+            padding: 20px 20px 80px;
+            color: var(--ink-light);
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+        }
+
+        .footer-seal {
+            display: inline-block;
+            border: 1px solid var(--cinnabar);
+            color: var(--cinnabar);
+            padding: 8px 10px;
+            font-family: 'STKaiti', 'Kaiti SC', serif;
+            margin-bottom: 20px;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            letter-spacing: 5px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 800px) {
+            .art-mount-outer { max-width: 100%; padding: 40px 20px; }
+            .gallery { gap: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <!-- 头部纯画卷意象 -->
+        <header>
+            <svg class="visual-poetry-canvas" viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg">
+                <!-- 1. 无可奈何花落去 (左侧枯枝与朱砂落花) -->
+                <g class="falling-flowers" opacity="0.9">
+                    <path d="M 0 50 Q 80 80 150 50 T 250 80 Q 300 100 320 80" fill="none" stroke="#4a4a4a" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M 150 50 Q 180 30 200 40" fill="none" stroke="#4a4a4a" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="150" cy="50" r="3.5" fill="#a63322" />
+                    <circle cx="200" cy="40" r="2.5" fill="#a63322" />
+                    <circle cx="250" cy="80" r="4.5" fill="#a63322" />
+                    <circle cx="245" cy="75" r="2.5" fill="#a63322" />
+                    <circle cx="320" cy="80" r="3.5" fill="#a63322" />
+                    <path d="M 220 120 C 230 115 235 125 225 130 C 215 135 210 125 220 120 Z" fill="#a63322" transform="rotate(15 225 125)"/>
+                    <path d="M 180 160 C 188 156 192 164 184 168 C 176 172 172 164 180 160 Z" fill="#a63322" transform="rotate(45 184 164) scale(0.8)"/>
+                    <path d="M 280 180 C 290 175 295 185 285 190 C 275 195 270 185 280 180 Z" fill="#a63322" transform="rotate(-20 285 185) scale(1.1)"/>
+                    <path d="M 250 240 C 258 236 262 244 254 248 C 246 252 242 244 250 240 Z" fill="#a63322" transform="rotate(60 254 244) scale(0.9)"/>
+                    <path d="M 320 270 C 330 265 335 275 325 280 C 315 285 310 275 320 270 Z" fill="#a63322" transform="rotate(10 325 275) scale(0.7)"/>
+                    <path d="M 460 290 C 470 285 475 295 465 300 C 455 305 450 295 460 290 Z" fill="#a63322" transform="rotate(-30 465 295) scale(0.8)"/>
+                </g>
+
+                <!-- 2. 似曾相识燕归来 (右侧双燕比翼) -->
+                <g class="returning-swallows" fill="#1f1f1f">
+                    <path d="M 680 80 Q 650 60 620 90 Q 640 100 660 85 Q 630 110 610 140 Q 630 120 650 115 Q 670 140 690 160 Q 675 125 665 105 Q 690 115 720 100 Q 695 90 680 80 Z" transform="rotate(-15 650 100)"/>
+                    <path d="M 580 150 Q 555 135 530 160 Q 545 168 565 155 Q 540 175 520 200 Q 540 185 555 180 Q 575 200 590 215 Q 580 185 570 170 Q 590 180 615 165 Q 590 160 580 150 Z" transform="rotate(5 560 170) scale(0.8)"/>
+                </g>
+
+                <!-- 3. 王羲之《兰亭序》书风字体：使用 Zhi Mang Xing (行草) 完美还原 -->
+                <g class="art-text">
+                    <text x="400" y="225" 
+                          font-family="'Zhi Mang Xing', 'Xingkai SC', 'STXingkai', cursive" 
+                          font-size="105" 
+                          text-anchor="middle" 
+                          letter-spacing="30" 
+                          fill="#1f1f1f">归来居</text>
+                    
+                    <!-- 朱文印章 -->
+                    <rect x="580" y="145" width="24" height="24" fill="none" stroke="#a63322" stroke-width="2"/>
+                    <text x="592" y="163" 
+                          font-family="'STKaiti', 'Kaiti SC', serif" 
+                          font-size="15" 
+                          text-anchor="middle" 
+                          fill="#a63322">燕</text>
+                </g>
+            </svg>
+        </header>
+
+        <!-- 画廊：中轴线绝对对称，宣和裱排版 -->
+        <main class="gallery">
+            
+            <div class="artwork">
+                <div class="art-mount-outer">
+                    <div class="art-mount-inner">
+                        <img src="62461af15147816a983f547c192bd4e2.jpg" alt="朱砂心经">
+                    </div>
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">《朱砂心经》</h2>
+                    <p class="art-desc">小楷。丙午年立春所书。<br>红笺金星，结体严密，气息高古。</p>
+                </div>
+            </div>
+
+            <div class="artwork">
+                <div class="art-mount-outer">
+                    <div class="art-mount-inner">
+                        <img src="e3c32cf3febf6fa65c5ff4e719267fd6.jpg" alt="临夏侯玄乐毅论">
+                    </div>
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">《临乐毅论》</h2>
+                    <p class="art-desc">小楷。点画精到，骨力内蕴，<br>得晋唐人写经之风度。</p>
+                </div>
+            </div>
+
+            <div class="artwork">
+                <div class="art-mount-outer">
+                    <div class="art-mount-inner">
+                        <img src="2b8f0602e076e29d77476d969bb88de9.jpg" alt="吉语·仓盈库亿">
+                    </div>
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">《丰岁盈仓》</h2>
+                    <p class="art-desc">吉语联：“仓盈库亿，丰岁有息”。<br>用笔宽博端庄，气象正大。</p>
+                </div>
+            </div>
+
+            <div class="artwork">
+                <div class="art-mount-outer">
+                    <div class="art-mount-inner">
+                        <img src="1412a09fbf2045ee02c4d74cb19dd003.jpg" alt="临嘉泰壬戌帖">
+                    </div>
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">《临古名碑》</h2>
+                    <p class="art-desc">小楷。日课纸上临帖。<br>行气贯通，墨色温润。</p>
+                </div>
+            </div>
+
+            <div class="artwork">
+                <div class="art-mount-outer">
+                    <div class="art-mount-inner">
+                        <img src="a36109e76fc6ee7d5b75dba1b41ef551.jpg" alt="吉语·喜至庆来">
+                    </div>
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">《喜至庆来》</h2>
+                    <p class="art-desc">吉语联：“喜至庆来，永受其祥”。<br>红笺浓墨，线条沉稳而有厚度。</p>
+                </div>
+            </div>
+
+            <div class="artwork">
+                <div class="art-mount-outer">
+                    <div class="art-mount-inner">
+                        <img src="7af0423a35089743e2f85657194936a2.jpg" alt="吉语·春日载阳">
+                    </div>
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">《春日载阳》</h2>
+                    <p class="art-desc">吉语联：“春日载阳，福履齐长”。<br>落笔从容，福气满溢。</p>
+                </div>
+            </div>
+
+            <div class="artwork">
+                <div class="art-mount-outer">
+                    <div class="art-mount-inner">
+                        <img src="d603e00c3cd7bcffa3892e629718d0da.jpg" alt="丙午大吉印章">
+                    </div>
+                </div>
+                <div class="art-info">
+                    <h2 class="art-title">《丙午大吉》印</h2>
+                    <p class="art-desc">朱文印章。线条拙厚，<br>刀法与笔意相得益彰。</p>
+                </div>
+            </div>
+
+        </main>
+
+        <footer>
+            <div class="footer-seal">归来居印</div>
+            <div>岁在丙午 · 金燕书迹辑</div>
+        </footer>
+    </div>
+
+</body>
+</html>
